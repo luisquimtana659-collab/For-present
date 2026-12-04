@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> A quiet place </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de bienvenida -->
+    <div id="welcomeOverlay" class="overlay">
+        <div class="overlay-content">
+            <p class="overlay-tag">Un pequeño rincón hecho para ti -> </p>
+            <h2>Katherine</h2>
+            <p class="overlay-hint"> (Oye sube un poco el volumen antes de entrar...)</p>
+            <button id="enterBtn" type="button" class="zen-btn enter-btn" onclick="entrarAlSantuario()">Entrar al santuario</button>
+        </div>
+    </div>
+
+    <!-- Lienzo con tu fondo + chill out + linternas + pétalos + lluvia -->
+    <canvas id="zenCanvas"></canvas>
+
+    <!-- Interfaz principal -->
+    <div class="ui-container">
+        <!-- Encabezado y reproductor superior -->
+        <header class="welcome-header">
+            <h1>Para que te puedas relajar</h1>
+            <p class="subtitle"> (Toca el cielo para soltar una linterna o 
+                tómarte un respiro)</p>
+            <p id="bgStatusHint" class="bg-hint hidden"></p>
+
+            <!-- Reproductor superior semitransparente (aparece al activar Melodía) -->
+            <div id="musicPlayerBox" class="music-player hidden">
+                <div class="player-top">
+                    <div class="player-meta">
+                        <span class="player-badge">Rincon musical</span>
+                        <h4 id="trackTitle" class="track-title">Buttercup</h4>
+                    </div>
+                    <button id="closePlayerBtn" type="button" class="player-mini-btn" title="Apagar melodía">✕</button>
+                </div>
+
+                <div class="player-wave" aria-hidden="true">
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                </div>
+
+                <div class="player-actions">
+                    <button id="shuffleTrackBtn" type="button" class="player-ctrl-btn shuffle-btn" title="Reproducción aleatoria" aria-label="Reproducción aleatoria">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                    </button>
+                    <button id="prevTrackBtn" type="button" class="player-ctrl-btn" title="Canción anterior">⏮</button>
+                    <button id="togglePlayPlayerBtn" type="button" class="player-ctrl-btn main" title="Pausar o reproducir">⏸</button>
+                    <button id="nextTrackBtn" type="button" class="player-ctrl-btn" title="Siguiente canción">⏭</button>
+                </div>
+
+                <div class="volume-row">
+                    <span class="vol-icon">🔉</span>
+                    <input id="volumeSlider" type="range" min="0" max="100" value="65" aria-label="Volumen">
+                    <span class="vol-icon">🔊</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Círculo de respiración guiada -->
+        <div id="breathingBox" class="breathing-box hidden">
+            <div class="circle-outer">
+                <div class="circle"></div>
+            </div>
+            <p id="breathText">Inhala suavemente...</p>
+        </div>
+
+        <!-- Modal de mensajes personalizados para Katherine -->
+        <div id="messageModal" class="modal hidden">
+            <div class="modal-content">
+                <span id="closeMessageModal" class="close-btn" title="Cerrar">&times;</span>
+                <div class="ornament">🌸</div>
+                <p id="secretMessage" class="message-text"></p>
+                <button id="nextMessageBtn" type="button" class="zen-btn small">Leer otro pensamiento</button>
+            </div>
+        </div>
+
+        <!-- Modal para escribir un deseo o pensamiento y soltar una linterna -->
+        <div id="wishModal" class="modal hidden">
+            <div class="modal-content">
+                <span id="closeWishModal" class="close-btn" title="Cerrar">&times;</span>
+                <div class="ornament">🏮</div>
+                <h3 class="wish-title">Suelta un pensamiento al cielo</h3>
+                <p class="wish-sub">Escribe algo que quieras dejar ir o un deseo tranquilo...</p>
+                <textarea id="wishInput" class="wish-input" maxlength="120" placeholder="Ej. Hoy decido ir despacio y respirar en paz..."></textarea>
+                <div id="wishPreview" class="wish-sent hidden"></div>
+                <button id="sendWishBtn" type="button" class="zen-btn small highlight">✨ Elevar linterna</button>
+            </div>
+        </div>
+
+        <!-- Controles inferiores -->
+        <footer class="controls">
+            <button id="rainBtn" type="button" class="zen-btn">🌧️ Lluvia suave: Off</button>
+            <button id="musicBtn" type="button" class="zen-btn">🎵 Melodía: Off</button>
+            <button id="breathBtn" type="button" class="zen-btn">🌬️ Respirar</button>
+            <button id="msgBtn" type="button" class="zen-btn">💌 Mensajes para ti </button>
+            <button id="wishBtn" type="button" class="zen-btn highlight">🏮Escribe en tu linterna </button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
